@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Snake</title>
+  <script src="js/themes.js"></script>
+  <script>applyStoredUiTheme();</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-scanlines" aria-hidden="true"></div>
+    <div class="intro-grid" aria-hidden="true"></div>
+    <div id="intro-snakes" class="intro-snakes" aria-hidden="true"></div>
+    <div class="intro-content">
+      <h1 id="intro-title" class="intro-title">
+        <span class="intro-title-word intro-title-cyber">Cyber</span>
+        <span class="intro-title-word intro-title-snake">Snake</span>
+      </h1>
+      <div class="intro-mode-buttons" role="group" aria-label="Choose game mode">
+        <button id="intro-endless-btn" class="intro-start-btn intro-mode-btn intro-mode-btn--endless" type="button">Endless</button>
+        <button id="intro-levels-btn" class="intro-start-btn intro-mode-btn intro-mode-btn--levels" type="button">Levels</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="game-wrapper">
+    <header class="game-header">
+      <h1 class="game-title">Cyber Snake</h1>
+      <p id="level-label" class="level-label">Level 1</p>
+      <div id="speed-panel" class="speed-panel" role="group" aria-label="Game speed">
+        <span class="speed-panel-label">Speed</span>
+        <div class="speed-options">
+          <button type="button" class="speed-option" data-speed="slow" aria-pressed="false">Slow</button>
+          <button type="button" class="speed-option is-active" data-speed="medium" aria-pressed="true">Medium</button>
+          <button type="button" class="speed-option" data-speed="fast" aria-pressed="false">Fast</button>
+        </div>
+      </div>
+      <div id="theme-panel" class="speed-panel" role="group" aria-label="Background theme">
+        <span class="speed-panel-label">Background</span>
+        <button id="themes-btn" type="button" class="btn-control btn-control--accent">
+          Themes <span id="themes-count-badge" class="themes-count-badge"></span>
+        </button>
+      </div>
+      <div class="game-controls">
+        <button id="pause-btn" type="button" class="btn-control" aria-pressed="false">
+          Pause
+        </button>
+        <button id="endless-btn" type="button" class="btn-control hidden">
+          Endless
+        </button>
+        <button id="levels-btn" type="button" class="btn-control">
+          Levels
+        </button>
+        <button id="skins-btn" type="button" class="btn-control btn-control--accent">
+          Skins
+        </button>
+      </div>
+    </header>
+
+    <div class="board-container">
+      <div class="board-stack">
+        <div id="game-board" class="game-board" aria-label="Snake game board"></div>
+        <div class="board-score" aria-live="polite">
+          <span class="score-label">Score</span>
+          <span id="score" class="score-value">0</span>
+        </div>
+        <div id="effects-layer" class="effects-layer" aria-hidden="true"></div>
+        <svg id="snake-layer" class="snake-layer" aria-hidden="true"></svg>
+      </div>
+
+      <div id="pause-overlay" class="pause-overlay hidden" aria-live="polite">
+        <div class="pause-card">
+          <h2>Paused</h2>
+          <p>Press <kbd>P</kbd> or click Resume to continue</p>
+          <button id="resume-btn" type="button" class="btn-restart">Resume</button>
+        </div>
+      </div>
+
+      <div id="levels-overlay" class="levels-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="levels-title">
+        <div class="levels-panel">
+          <div class="levels-panel-header">
+            <h2 id="levels-title">Choose Level</h2>
+            <button id="levels-close-btn" type="button" class="btn-icon" aria-label="Close levels panel">&times;</button>
+          </div>
+          <p class="levels-subtitle">Complete a level to unlock the next one</p>
+          <div id="levels-list" class="levels-list"></div>
+        </div>
+      </div>
+
+      <div id="themes-overlay" class="themes-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="themes-title">
+        <div class="themes-panel">
+          <div class="themes-panel-header">
+            <h2 id="themes-title">Background Themes</h2>
+            <span id="themes-count" class="skins-count"></span>
+            <button id="themes-close-btn" type="button" class="btn-icon" aria-label="Close themes panel">&times;</button>
+          </div>
+          <p class="skins-subtitle">Pick from hundreds of color backgrounds</p>
+          <input
+            id="themes-search"
+            type="search"
+            class="skins-search"
+            placeholder="Search themes…"
+            autocomplete="off"
+          />
+          <div id="themes-categories" class="skins-categories"></div>
+          <div id="themes-list" class="skins-list"></div>
+        </div>
+      </div>
+
+      <div id="skins-overlay" class="skins-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="skins-title">
+        <div class="skins-panel">
+          <div class="skins-panel-header">
+            <h2 id="skins-title">Snake Skins</h2>
+            <span id="skins-count" class="skins-count"></span>
+            <button id="skins-close-btn" type="button" class="btn-icon" aria-label="Close skins panel">&times;</button>
+          </div>
+          <p class="skins-subtitle">Pick from hundreds of color & texture themes</p>
+          <input
+            id="skins-search"
+            type="search"
+            class="skins-search"
+            placeholder="Search skins…"
+            autocomplete="off"
+          />
+          <div id="skins-categories" class="skins-categories"></div>
+          <div id="skins-list" class="skins-list"></div>
+        </div>
+      </div>
+
+      <div id="level-transition-overlay" class="level-transition hidden" aria-live="polite">
+        <div class="level-transition-card">
+          <p class="level-transition-label">Level Complete!</p>
+          <h2 id="transition-level-name">Level 2</h2>
+          <p id="transition-level-desc" class="level-transition-desc"></p>
+          <p id="transition-countdown" class="level-transition-countdown" aria-live="assertive"></p>
+        </div>
+      </div>
+
+      <div id="game-over-overlay" class="game-over-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+        <div class="game-over-card">
+          <h2 id="game-over-title">Game Over</h2>
+          <p class="final-score">Final Score: <span id="final-score">0</span></p>
+          <button id="restart-btn" type="button" class="btn-restart">Try Again</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="controls-hint">Arrow keys to move · <kbd>P</kbd> to pause</p>
+  </main>
+
+  <script src="js/levels.js"></script>
+  <script src="js/skins.js"></script>
+  <script src="js/intro-snakes.js"></script>
+  <script src="js/LevelManager.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
