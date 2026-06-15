@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submarine Shooters</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    <div id="hud">
+      <div class="hud-row">
+        <span>Score: <strong id="score">0</strong></span>
+        <span id="player-hp-row" style="display:none"><span id="player-hp-label">Our HP:</span> <strong id="player-hp">500</strong></span>
+        <span><span id="target-label">Facility HP:</span> <strong id="buildings-left">0</strong></span>
+        <span>Time: <strong id="mission-time">3:50</strong></span>
+      </div>
+      <div class="controls-hint">
+        <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> Move submarine</span>
+        <span><kbd>A</kbd><kbd>S</kbd> Aim turret</span>
+        <span><kbd>W</kbd> Fire</span>
+        <span><kbd>P</kbd> Pause</span>
+      </div>
+    </div>
+    <div id="game-controls">
+      <button id="pause-btn" type="button">Pause</button>
+      <button id="levels-btn" type="button">Levels</button>
+      <button id="settings-btn" type="button">Settings</button>
+    </div>
+    <div id="pause-panel" class="menu-panel hidden">
+      <h2>Paused</h2>
+      <p>Mission on hold</p>
+      <div class="menu-panel-actions">
+        <button id="resume-btn" type="button">Resume</button>
+        <button id="pause-levels-btn" type="button">Levels</button>
+        <button id="pause-settings-btn" type="button">Settings</button>
+      </div>
+    </div>
+    <div id="levels-panel" class="menu-panel hidden">
+      <h2>Select Level</h2>
+      <div id="levels-list"></div>
+      <button id="levels-close-btn" type="button" class="menu-panel-close">Close</button>
+    </div>
+    <div id="settings-panel" class="menu-panel hidden">
+      <h2>Settings</h2>
+      <div class="settings-group">
+        <label for="volume-slider">Volume <strong id="volume-value">75</strong>%</label>
+        <input id="volume-slider" type="range" min="0" max="100" value="75">
+      </div>
+      <div class="settings-group">
+        <label for="lighting-slider">Lighting <strong id="lighting-value">70</strong>%</label>
+        <input id="lighting-slider" type="range" min="0" max="100" value="70">
+      </div>
+      <div class="settings-group">
+        <label for="vfx-slider">VFX <strong id="vfx-value">85</strong>%</label>
+        <input id="vfx-slider" type="range" min="0" max="100" value="85">
+      </div>
+      <button id="settings-close-btn" type="button" class="menu-panel-close">Close</button>
+    </div>
+    <div id="overlay">
+      <h1 id="overlay-title">Submarine Shooters</h1>
+      <p id="overlay-message">Destroy the corrupt nuclear facility from underwater — you have 3:50!</p>
+      <button id="start-btn">Start Mission</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
